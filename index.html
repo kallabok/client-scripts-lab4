@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Список для чтения</title>
+  <!-- пустая иконка: браузер не запрашивает favicon.ico, и в консоли нет ошибки 404 -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <h1>Список для чтения</h1>
+    <p>Книги и статьи, которые хочу прочитать. Список и фильтр сохраняются в браузере</p>
+  </header>
+
+  <main class="layout">
+    <!-- Предупреждения о хранилище: повреждённые данные и ошибка записи -->
+    <div class="warning" id="warning" role="alert" hidden>
+      <p class="warning-text" id="warning-text"></p>
+      <button type="button" class="btn btn-small" id="warning-close">Закрыть</button>
+    </div>
+
+    <!-- Форма добавления записи.
+         novalidate: название проверяет app.js, сообщение об ошибке выводится под полем -->
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Новая запись</h2>
+      <form id="add-form" novalidate>
+        <label for="title-input">Название</label>
+        <div class="form-row">
+          <input type="text" id="title-input" name="title" autocomplete="off" placeholder="Например, Чистый код" aria-describedby="title-error">
+          <button type="submit" class="btn btn-primary">Добавить</button>
+        </div>
+        <p class="error" id="title-error"></p>
+      </form>
+    </section>
+
+    <!-- Список с фильтрами «Все», «К прочтению» и «Прочитано» -->
+    <section class="card" aria-labelledby="list-title">
+      <h2 id="list-title">Мой список</h2>
+
+      <div class="filters" role="group" aria-label="Фильтр записей">
+        <button type="button" class="filter" data-filter="all">Все</button>
+        <button type="button" class="filter" data-filter="toRead">К прочтению</button>
+        <button type="button" class="filter" data-filter="read">Прочитано</button>
+      </div>
+
+      <p class="empty-message" id="empty-message"></p>
+      <ul class="item-list" id="item-list"></ul>
+    </section>
+  </main>
+</body>
+</html>
